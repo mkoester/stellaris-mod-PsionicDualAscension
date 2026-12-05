@@ -241,5 +241,11 @@ Machine Chosen (8).
 tooltips ("… are lost for good. Both tradition trees keep all their effects."). Its save
 (`2200.12.01.sav`) holds both government flags and `pda_government_asked`. After "Let the Shroud
 shape our rule." the empire is **Transcendent Democracy**. With both flags vanilla shows the
-cybernetic one, so `cyber_individualist` is gone. **Passes.** Open: test B (an accepted
-refusable second government wins unasked).
+cybernetic one, so `cyber_individualist` is gone. **Passes.**
+
+**Governments, test B (2026-12-05, from `2200.10.01.sav`, screenshot `19-30-16`):**
+`cyber_individualist`, a month, `transcendent_government`, a month. No question (`game.log`
+has no `pda.1`). The autosave of 2200.12.01 holds `pda_first_government_other`,
+`pda_government_psionic` and `transcendent_government`, no `cyber_individualist`, government
+type `gov_shroud_transcendent_democracy`; the screen shows Transcendent Democracy. **Passes.**
+Not run: a declined first government (one flag, so `pda.2` has nothing to decide).

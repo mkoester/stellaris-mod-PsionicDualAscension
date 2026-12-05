@@ -113,6 +113,9 @@ Found through All Ascension Paths, which offers an edict to switch.
   which government came first, resolves, and after the choice removes the losing side's flags
   if they come back (vanilla copies an overlord's onto its subjects, `action.231`). The Shroud
   songs that lead to its government run once per game (`shroud_songs_started`).
+- **Seen in game** (2026-12-05, `docs/test-runs.md`): a forced second government asks, and the
+  Shroud answer removes the cybernetic flag; an accepted Shroud government as the second wins
+  without asking.
 - **No override.** Rejected (2026-12-05): keeping both flags and making the chosen government
   win, first by weighted swap copies in an authority extension (failed in game: the vanilla
   cybernetic swap still won), then by trigger exclusions in the four government files (worked in
