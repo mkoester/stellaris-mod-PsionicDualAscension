@@ -235,3 +235,11 @@ Machine Chosen (8).
   in an authority extension did not win. Replaced by removing the losing government's flags
   (`AGENTS.md`, Advanced governments); test A again from `2200.11.01.sav`.
 
+
+**Governments, test A again (2026-12-05, option B: the losing flags removed; from
+`2200.11.01.sav`, screenshots `19-27-32`, `19-28-03`).** A month on, `pda.1` asked with the new
+tooltips ("… are lost for good. Both tradition trees keep all their effects."). Its save
+(`2200.12.01.sav`) holds both government flags and `pda_government_asked`. After "Let the Shroud
+shape our rule." the empire is **Transcendent Democracy**. With both flags vanilla shows the
+cybernetic one, so `cyber_individualist` is gone. **Passes.** Open: test B (an accepted
+refusable second government wins unasked).
