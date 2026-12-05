@@ -28,16 +28,17 @@ where it is played meanwhile) and goes up on 4.6.2's release day, rebuilt from t
       super-soldier, a cyborg and a synth, their third eyes beaming into the Shroud.
 - [x] Discord: forum `psionic-dual-ascension` under MODS, invite `J2pkDkYnmq` (2026-12-05), in
       `../docs/discord.md`'s table, `README.md` and the store text; About post pinned, in
-      `#start-here`. After the upload: the Workshop link into the About post (`WORKSHOP-ID`).
+      `#start-here`, the Workshop link in since the upload.
 - [x] Built from 4.6.1 (`snapshot.py export game-v4.6.1`), `tools/check.sh` against it.
-- [ ] A load in game (`error.log`: nothing from our files).
-- [ ] Launcher closed → `../scripts/clean-mods.sh -n`, then without `-n` →
-      `slink stellaris-mod-PsionicDualAscension/psionic_dual_ascension` →
-      `../scripts/store_texts.py --all` → upload to the **Steam Workshop** (starts Hidden: set it
-      Public), then **Paradox Mods**. Commit `remote_file_id`.
-- [ ] IDs into the table below, `../docs/store-more-from-me.md` (a line in the block, a row in
-      "Where it goes"), the releases repo's `mods.txt`; then `../scripts/store_texts.py --all`
-      and re-upload the other mods' descriptions.
+- [x] A load in game (2026-12-05, on the 4.6.2 beta): nothing from our files; only the two
+      expected lines, the beta's `on_action_events_1.txt` calling the Armageddon effect 4.6.1 lacks.
+- [x] Uploaded to the **Steam Workshop** (`3851338550`) and **Paradox Mods** (`170847`),
+      2026-12-05, from the launcher; `remote_file_id` written by it.
+- [ ] Workshop item set Public (API `visibility` 0); Paradox Mods public (its API answered 403
+      right after the upload, as new items do for a few hours).
+- [x] IDs into the table below and `../docs/store-more-from-me.md`.
+- [ ] The releases repo's `mods.txt` (pull first: mkFlur pushes hourly); then
+      `../scripts/store_texts.py --all` and re-upload the other mods' descriptions.
 - [ ] Repo public; workspace `AGENTS.md`: Private → Public.
 - [ ] Announcement: `../docs/announcement.md`, Discord `#announcements`.
 
@@ -58,5 +59,5 @@ paragon command limits.
 
 | Store | Item ID | URL |
 |---|---|---|
-| Steam Workshop | — | |
-| Paradox Mods | — | |
+| Steam Workshop | `3851338550` | https://steamcommunity.com/sharedfiles/filedetails/?id=3851338550 |
+| Paradox Mods | `170847` | https://mods.paradoxplaza.com/mods/170847/Any |
