@@ -52,9 +52,17 @@ pda_second_path_ready = {
 	}
 	custom_tooltip = {
 		fail_text = "pda_requires_no_ascension_situation"
-		# a situation-scope trigger: vanilla wraps it the same way (game_rules, 00_rules.txt)
+		# a situation-scope trigger: vanilla wraps it the same way (game_rules, 00_rules.txt).
+		# Vanilla's list leaves out the psionic situations ("Psionic Ascension" in game):
+		# without them a Shroudwalker could start its second path mid-Breach (run A, check G).
 		NOT = {
-			any_situation = { has_ascension_situation_ongoing = yes }
+			any_situation = {
+				OR = {
+					has_ascension_situation_ongoing = yes
+					is_situation_type = situation_breach_shroud
+					is_situation_type = situation_breach_shroud_endbringers
+				}
+			}
 		}
 	}
 	custom_tooltip = {

@@ -1,8 +1,8 @@
 # Psionic Dual Ascension
 
 Stellaris mod (game **4.6.x**), started 2026-12-05, not published. In game (4.6.2 beta,
-2026-12-05, run A): psionic → cybernetic works end to end (checks A–E, `docs/test-runs.md`); the
-Shroudwalker and Mindwardens checks are open. Every
+2026-12-05, run A): psionic → cybernetic works end to end, and the Shroudwalker and Mindwardens gates hold (checks
+A–H, `docs/test-runs.md`). Every
 empire may hold **psionic ascension plus one other path**, in either order. Empires forced into
 psionics (Shroudwalker Apprentice, Endbringers, the Chosen civics, the Entropy Drinkers civics,
 liberated Shroud-Forged) get one fitting second path. Psionics then co-exists with the other path:
@@ -103,8 +103,10 @@ not against zero.
 
 ## Test runs
 
-Checklist and results: `docs/test-runs.md`. Run A passed checks A–E (2026-12-05); steps 8–10
-are open. Read `error.log` after the first launch with any new or changed trigger. A trigger
+Checklist and results: `docs/test-runs.md`. Run A passed checks A–H (2026-12-05); checklist items
+3–7 and Machine Chosen are open. Read `error.log` after the first launch with any new or changed trigger. A trigger
 called in the wrong scope only shows there ("Wrong scope for trigger", at load time), and in the
 perk screen it just never blocks: vanilla's `has_ascension_situation_ongoing` is a situation
-trigger, wrapped in `any_situation` (fixed 2026-12-05).
+trigger, wrapped in `any_situation` (fixed 2026-12-05). It also misses the psionic situations
+(`situation_breach_shroud`, `_endbringers`), which `pda_second_path_ready` lists itself (run A,
+check G; seen in game 2026-12-05).
