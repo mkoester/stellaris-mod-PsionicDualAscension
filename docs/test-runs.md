@@ -133,6 +133,8 @@ How it is staged (read in the 4.6.2 files):
    ```
    play <warden id>
    activate_tradition tr_discovery_finish
+   activate_tradition tr_expansion_finish
+   activate_tradition tr_prosperity_finish
    activate_ascension_perk ap_technological_ascendancy
    activate_ascension_perk ap_one_vision
    ```
@@ -186,5 +188,32 @@ How it is staged (read in the 4.6.2 files):
     and every egalitarian one converted: vanilla's objector limit in `cyberize_leaders_effect`.
 - `error.log` for the session: nothing from our files after the trigger fix.
 
-**Open in run A:** steps 8–10 (Shroudwalker checks F and G, Mindwardens check H). Continue from
-`2200.08.01.sav`. Relaunch the game first, so the fixed `pda_scripted_triggers.txt` is loaded.
+**Run A, step 8 (2026-12-05, PDA Walker = country 2, screenshots `18-05-13` to `18-14-04`).**
+- Check F passes. Mind over Matter and Synthetic Evolution are not listed even with "Show
+  Unavailable". Biomorphosis and The Flesh is Weak are listed and refused: tree not finished,
+  and "three other Ascension Perks" (2 held; the orange hex next to them is the empty slot).
+- Adopting Psionics (in the UI, without Mind over Matter) started "Psionic Ascension". At 5/5
+  the species was already Psionic, with the situation at 750/1000.
+- **Check G found a gap:** The Flesh is Weak's tooltip failed only on the perk count, not on the
+  running situation. Vanilla's `has_ascension_situation_ongoing` lists no psionic situation, so
+  `pda_second_path_ready` now names `situation_breach_shroud` and
+  `situation_breach_shroud_endbringers` itself.
+- **Check G passes** with the fix (relaunched, save `pda-a-walker`, screenshots `18-25-30` to
+  `18-26-28`): with the situation running, The Flesh is Weak fails on "Requires the ongoing
+  ascension to be completed first." and on the perk count; with the situation done, on the perk
+  count alone; after `ap_executive_vigor`, Biomorphosis and The Flesh is Weak can both be picked.
+  Synthetic Evolution stays absent.
+
+**Run A, step 9 (2026-12-05, PDA Warden = country 1, screenshot `18-33-09`).**
+- First try with only `tr_discovery_finish`: no free slot (one slot, two console perks), so
+  the list could not open. A plan error, fixed above (three trees).
+- **Check H passes:** with "Show Unavailable", Biomorphosis, Synthetic Evolution and The Flesh is
+  Weak are listed and can be picked. Mind over Matter is not listed (Mindwardens, as in vanilla).
+
+**Run A, step 10 (2026-12-05):** final save `2200.10.01.sav` (the plan's `pda-a-end`), played as
+PDA Psi. `error.log` of the relaunch (18:17) holds only other Workshop mods' descriptor lines,
+nothing from our files; `game.log` only `shroud.2800` (Walker's situation ending). **Run A is
+complete:** checks A–H pass, after the psionic-situation fix to `pda_second_path_ready`.
+
+**Next runs:** genetic → psionic (3), synthetic (4, 5), hive/machine (6), assimilator (7),
+Machine Chosen (8).
