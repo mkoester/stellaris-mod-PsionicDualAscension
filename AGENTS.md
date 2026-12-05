@@ -51,8 +51,9 @@ snapshot export>` copies each file and applies `tools/patches.py`. Each patch na
 top-level key, or `id:<event>`), the old text (whitespace-insensitive, whole words) and the reason.
 It must match exactly as often as declared (once by default), or the build stops. The loc
 replacements (`localisation/english/replace/pda_replace_l_english.yml`) are generated the same way
-from the vanilla strings. Hand-written: `common/scripted_triggers/pda_scripted_triggers.txt`,
-`localisation/english/pda_l_english.yml`, `descriptor.mod`.
+from the vanilla strings, and so are the government extensions (`tools/authorities.py`).
+Hand-written: `common/scripted_triggers/pda_scripted_triggers.txt`, `events/pda_events.txt`,
+`common/on_actions/pda_on_actions.txt`, `localisation/english/pda_l_english.yml`, `descriptor.mod`.
 
 ## What is patched, and why
 
@@ -83,6 +84,32 @@ from the vanilla strings. Hand-written: `common/scripted_triggers/pda_scripted_t
 Not patched, deliberately: leader spawn order (`on_leader_spawned` runs cyborg/synthetic before
 psionic; with the opposites gone both apply), `utopia.2551`/`synth.3` (they add the synthetic
 leader trait without removing psionic), psionic tech weights (weight only).
+
+## Advanced governments (the user's decisions, 2026-12-05; untested in game)
+
+Each path's advanced government is a country flag (`transcendent_government`/`corporeal_government`
+for psionics; `cyber_*`, `synth_*`, `bio_*` for the others), and nothing clears the other path's.
+With two flags the engine picks among the matching `advanced_authority_swap`s by `weight`, which
+vanilla never sets. Found through All Ascension Paths, which offers an edict to switch.
+
+- **Decided once, only on a real conflict, final** (no edict: vanilla never lets you choose
+  again). If the first path's government was declined, there is one flag and nothing to decide.
+  If the second government came with a "keep our government" option (psionic `shroud.7120/7121`,
+  synthetic `synth.1505`) and was accepted, that was the choice: it wins without asking. Only a
+  forced second government (cybernetic, genetic) asks (`pda.1`). `pda.2` runs monthly until
+  decided, notes which government came first, and resolves (`events/pda_events.txt`).
+- **How the choice wins:** `tools/authorities.py` copies every path swap of
+  `00_authorities.txt` into `common/governments/authorities/pda_authorities.txt`, an extension of
+  the same authority (vanilla documents authorities as extendable), each copy also requiring
+  `pda_government_psionic`/`_other` and carrying `weight = { factor = 10 }`. No flag is removed,
+  so whatever a path's flag gates beyond the government stays (`synth_physical`'s advanced
+  robo-modding, the telepath bonuses of the Shroud governments).
+- AAP's other repairs (edicts restoring lost traits) we do not need: we keep the traits at the
+  source. AAP also lets the Beholder's psi inoculation (`decision_psi_inoculate_pops`) take
+  cyborgs, but only in the decision, not in `paragon.50`: left as vanilla.
+- CWTools: the rules know neither `weight` in a swap nor authority extensions (+104 findings in
+  `pda_authorities.txt`, all rule gaps). 636 in all: 528 before, +104 here, +4 for
+  `pda_events.txt`'s Shroud sound and the trigger's bio flags.
 
 ## Interactions left as vanilla (the user's decisions, 2026-12-05)
 

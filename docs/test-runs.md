@@ -34,6 +34,9 @@ Load: `error.log` has no `already exists` line for any of our files and no new p
 10. Two non-psionic paths are still exclusive.
 11. Mindwardens against a second-path psionic empire (e.g. cybernetic → psionic): a Mindwarden
     fleet's combat stats show "Damage to Psionic Empires" against it (`AGENTS.md`, Interactions).
+12. Governments (`AGENTS.md`, Advanced governments): the first government declined → no
+    question; a refusable second accepted → it wins unasked; a forced second → `pda.1` asks
+    once, and the answer sticks. `error.log`: nothing from `pda_authorities.txt`.
 
 ## Run A (planned 2026-12-05): psionic → cybernetic, Shroudwalker, Mindwardens
 

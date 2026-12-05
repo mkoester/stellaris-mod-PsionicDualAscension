@@ -1,0 +1,6 @@
+# Psionic Dual Ascension. on_actions merge with vanilla's: this only adds an event.
+on_monthly_pulse_country = {
+	events = {
+		pda.2	# two paths' advanced governments: resolve once (pda_events.txt)
+	}
+}

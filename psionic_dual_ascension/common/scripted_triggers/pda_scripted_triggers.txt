@@ -106,3 +106,27 @@ pda_psionic_as_second_path = {
 		}
 	}
 }
+
+# country: holds the psionic path's advanced government flag (Shroud songs, shroud.7120/7121).
+pda_has_psionic_government = {
+	OR = {
+		is_transcendent_authority = yes
+		is_corporeal_authority = yes
+	}
+}
+
+# country: holds another path's advanced government flag. The same list as tools/authorities.py.
+pda_has_other_government = {
+	OR = {
+		has_country_flag = cyber_creed_advanced_government
+		has_country_flag = cyber_individualist
+		has_country_flag = cyber_collectivist
+		has_country_flag = cyber_hive_integrated
+		has_country_flag = cyber_hive_volitional
+		has_country_flag = synth_physical
+		has_country_flag = synth_virtual
+		has_country_flag = bio_purity
+		has_country_flag = bio_cloning
+		has_country_flag = bio_mutation
+	}
+}

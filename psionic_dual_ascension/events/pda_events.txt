@@ -1,0 +1,107 @@
+namespace = pda
+
+# Advanced governments of an empire with two ascension paths. Each path's government is a
+# country flag, and nothing clears the other path's, so two can be held at once. The flag
+# pda_government_psionic or _other makes the generated copies in
+# common/governments/authorities/pda_authorities.txt win; every path flag stays set.
+#
+# Decided once, as vanilla's own government choices are, and only on a real conflict:
+# - first path's government declined: one flag only, nothing to decide;
+# - second government offered with a "keep our government" option (psionic, shroud.7120/
+#   7121; synthetic, synth.1505) and accepted: that was the choice, it wins (pda.2);
+# - second government forced (cybernetic, genetic): the player is asked (pda.1).
+
+# Monthly (pda_on_actions.txt) until decided: note which government came first, then resolve.
+country_event = {
+	id = pda.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		NOR = {
+			has_country_flag = pda_government_psionic
+			has_country_flag = pda_government_other
+			has_country_flag = pda_government_asked	# pda.1 open, not yet answered
+		}
+		OR = {
+			pda_has_psionic_government = yes
+			pda_has_other_government = yes
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOR = {
+					has_country_flag = pda_first_government_psionic
+					has_country_flag = pda_first_government_other
+				}
+			}
+			if = {
+				limit = { pda_has_other_government = no }
+				set_country_flag = pda_first_government_psionic
+			}
+			else_if = {
+				limit = { pda_has_psionic_government = no }
+				set_country_flag = pda_first_government_other
+			}
+		}
+		if = {
+			limit = {
+				pda_has_psionic_government = yes
+				pda_has_other_government = yes
+			}
+			if = {
+				# the Shroud's government came second, and could have been refused
+				limit = { has_country_flag = pda_first_government_other }
+				set_country_flag = pda_government_psionic
+				advanced_authority_refresh = yes
+			}
+			else_if = {
+				# the synthetic government came second, and could have been refused
+				limit = {
+					has_country_flag = pda_first_government_psionic
+					OR = {
+						has_country_flag = synth_physical
+						has_country_flag = synth_virtual
+					}
+				}
+				set_country_flag = pda_government_other
+				advanced_authority_refresh = yes
+			}
+			else = {
+				set_country_flag = pda_government_asked
+				country_event = { id = pda.1 }
+			}
+		}
+	}
+}
+
+# A forced second government (or both arriving in one month): ask, once.
+country_event = {
+	id = pda.1
+	title = pda.1.name
+	desc = pda.1.desc
+	picture = GFX_evt_shroud_generic
+	show_sound = event_shroud_song
+	is_triggered_only = yes
+
+	option = {
+		name = pda.1.a
+		custom_tooltip = pda.1.a.tt
+		hidden_effect = {
+			set_country_flag = pda_government_psionic
+			advanced_authority_refresh = yes
+		}
+	}
+
+	option = {
+		name = pda.1.b
+		custom_tooltip = pda.1.b.tt
+		hidden_effect = {
+			set_country_flag = pda_government_other
+			advanced_authority_refresh = yes
+		}
+	}
+}
