@@ -1,19 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<!-- Psionic Dual Ascension: three ascended species (genetic, cybernetic, synthetic) go psychic.
+     Our own art. Render: rsvg-convert -w 512 -h 512 assets/thumbnail.svg -o psionic_dual_ascension/thumbnail.png -->
 <defs>
-  <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1b1030"/><stop offset="1" stop-color="#05040c"/></radialGradient>
-  <radialGradient id="psi"><stop offset="0" stop-color="#f3d9ff" stop-opacity=".95"/><stop offset=".5" stop-color="#b45cff" stop-opacity=".45"/><stop offset="1" stop-color="#7a2bd6" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bg" cx="50%" cy="25%" r="85%">
+    <stop offset="0" stop-color="#3a1866"/><stop offset=".55" stop-color="#140a26"/><stop offset="1" stop-color="#05040c"/>
+  </radialGradient>
+  <radialGradient id="shroud">
+    <stop offset="0" stop-color="#fbeeff"/><stop offset=".25" stop-color="#d79bff" stop-opacity=".9"/>
+    <stop offset=".6" stop-color="#9b4dff" stop-opacity=".35"/><stop offset="1" stop-color="#7a2bd6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="aura">
+    <stop offset="0" stop-color="#c77dff" stop-opacity=".55"/><stop offset="1" stop-color="#7a2bd6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="270" x2="0" y2="120">
+    <stop offset="0" stop-color="#e3b8ff" stop-opacity=".9"/><stop offset="1" stop-color="#e3b8ff" stop-opacity=".15"/>
+  </linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="cyberhalf"><rect x="256" y="230" width="60" height="140"/></clipPath>
 </defs>
+
 <rect width="512" height="512" fill="url(#bg)"/>
-<circle cx="256" cy="256" r="190" fill="url(#psi)"/>
-<g fill="none" stroke-width="10" stroke-linecap="round">
-  <path d="M256 96 A160 160 0 0 0 256 416" stroke="#d9a8ff"/>
-  <path d="M256 96 A160 160 0 0 1 256 416" stroke="#9fd8ff" stroke-dasharray="34 14"/>
+
+<!-- the Shroud -->
+<circle cx="256" cy="104" r="118" fill="url(#shroud)"/>
+<g fill="none" stroke="#e9c6ff" stroke-width="3" opacity=".55">
+  <path d="M150 104 Q256 30 362 104"/><path d="M170 120 Q256 60 342 120"/>
 </g>
-<g stroke="#9fd8ff" stroke-width="6" fill="#9fd8ff">
-  <line x1="300" y1="170" x2="360" y2="170"/><circle cx="364" cy="170" r="8"/>
-  <line x1="320" y1="256" x2="396" y2="256"/><circle cx="400" cy="256" r="8"/>
-  <line x1="300" y1="342" x2="360" y2="342"/><circle cx="364" cy="342" r="8"/>
+<path d="M206 104 Q256 66 306 104 Q256 142 206 104 Z" fill="#1a0b30" stroke="#ffffff" stroke-width="5" filter="url(#glow)"/>
+<circle cx="256" cy="104" r="15" fill="#ffffff" filter="url(#glow)"/>
+
+<!-- psionic beams from each third eye into the Shroud -->
+<g stroke="url(#beam)" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)">
+  <path d="M120 262 Q140 180 226 124"/>
+  <path d="M256 252 L256 140"/>
+  <path d="M392 262 Q372 180 286 124"/>
 </g>
-<ellipse cx="256" cy="256" rx="70" ry="40" fill="none" stroke="#ffffff" stroke-width="8"/>
-<circle cx="256" cy="256" r="20" fill="#ffffff"/>
+
+<!-- auras -->
+<circle cx="120" cy="320" r="92" fill="url(#aura)"/>
+<circle cx="256" cy="312" r="92" fill="url(#aura)"/>
+<circle cx="392" cy="320" r="92" fill="url(#aura)"/>
+
+<!-- genetic: a heavy-set super-soldier, bull neck and slabs of muscle, with a DNA helix -->
+<g>
+  <path d="M0 512 L8 436 Q30 392 84 384 L156 384 Q210 392 232 436 L240 512 Z" fill="#1f4a33" stroke="#5fd38f" stroke-width="4"/>
+  <path d="M84 386 Q100 360 96 340 L144 340 Q140 360 156 386 Z" fill="#2a6145" stroke="#5fd38f" stroke-width="4"/>
+  <path d="M84 388 Q62 398 44 420 M156 388 Q178 398 196 420" stroke="#5fd38f" stroke-width="4" fill="none"/>
+  <path d="M74 452 Q96 474 120 456 Q144 474 166 452" stroke="#5fd38f" stroke-width="4" fill="none"/>
+  <path d="M120 420 L120 500" stroke="#5fd38f" stroke-width="3" opacity=".6"/>
+  <path d="M68 296 Q66 236 120 234 Q174 236 172 296 L170 330 Q162 360 136 364 L104 364 Q78 360 70 330 Z" fill="#2f6f4f" stroke="#5fd38f" stroke-width="4"/>
+  <path d="M80 300 Q100 290 114 298 M126 298 Q140 290 160 300" stroke="#5fd38f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M88 312 L108 311 M132 311 L152 312" stroke="#e3b8ff" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M100 346 L140 346" stroke="#5fd38f" stroke-width="3" opacity=".7"/>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M36 506 Q54 486 36 466 Q18 446 36 426" stroke="#8ff0b5"/>
+    <path d="M36 506 Q18 486 36 466 Q54 446 36 426" stroke="#c77dff"/>
+    <path d="M28 496 L44 496 M24 476 L48 476 M28 456 L44 456 M24 436 L48 436" stroke="#8ff0b5" opacity=".7"/>
+  </g>
+</g>
+
+<!-- cyborg: half flesh, half metal, a red implant eye -->
+<g>
+  <path d="M164 512 L176 444 Q196 410 236 404 L276 404 Q316 410 336 444 L348 512 Z" fill="#3a3350" stroke="#b9c3d8" stroke-width="4"/>
+  <path d="M236 352 L276 352 L280 408 L232 408 Z" fill="#4a4060" stroke="#b9c3d8" stroke-width="4"/>
+  <path d="M206 296 Q206 236 256 234 Q306 236 306 296 Q306 350 272 364 L240 364 Q206 350 206 296 Z" fill="#8a6a58" stroke="#e0c4a8" stroke-width="4"/>
+  <g clip-path="url(#cyberhalf)">
+    <path d="M206 296 Q206 236 256 234 Q306 236 306 296 Q306 350 272 364 L240 364 Q206 350 206 296 Z" fill="#6f7a90" stroke="#b9c3d8" stroke-width="4"/>
+    <path d="M262 260 L290 260 L290 280 M262 336 L284 336 L292 326 M270 300 L300 300" stroke="#2fd6ff" stroke-width="3" fill="none"/>
+  </g>
+  <line x1="256" y1="236" x2="256" y2="362" stroke="#b9c3d8" stroke-width="3"/>
+  <path d="M224 304 L244 302" stroke="#e3b8ff" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <circle cx="278" cy="303" r="9" fill="#ff3b3b" filter="url(#glow)"/>
+</g>
+
+<!-- synth: an angular robot head with a visor -->
+<g>
+  <path d="M282 512 L294 446 L326 412 L458 412 L490 446 L502 512 Z" fill="#27324a" stroke="#7fe3ff" stroke-width="4"/>
+  <path d="M376 360 L408 360 L410 414 L374 414 Z" fill="#33405c" stroke="#7fe3ff" stroke-width="4"/>
+  <path d="M376 376 L408 376 M376 392 L408 392" stroke="#7fe3ff" stroke-width="3"/>
+  <rect x="340" y="244" width="104" height="120" rx="20" fill="#3b4a68" stroke="#7fe3ff" stroke-width="4"/>
+  <rect x="354" y="296" width="76" height="20" rx="8" fill="#0d1a2a" stroke="#7fe3ff" stroke-width="3"/>
+  <path d="M362 306 L380 306 M404 306 L422 306" stroke="#e3b8ff" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M358 340 L426 340" stroke="#7fe3ff" stroke-width="3" opacity=".7"/>
+</g>
+
+<!-- third eyes -->
+<g filter="url(#glow)">
+  <path d="M106 272 Q120 260 134 272 Q120 284 106 272 Z" fill="#f6e3ff"/>
+  <path d="M242 262 Q256 250 270 262 Q256 274 242 262 Z" fill="#f6e3ff"/>
+  <path d="M378 272 Q392 260 406 272 Q392 284 378 272 Z" fill="#f6e3ff"/>
+</g>
 </svg>
