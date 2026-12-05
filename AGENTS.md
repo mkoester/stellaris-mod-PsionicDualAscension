@@ -1,6 +1,7 @@
 # Psionic Dual Ascension
 
-Stellaris mod (game **4.6.x**), started 2026-12-05, not published. In game (4.6.2 beta,
+Stellaris mod (game **4.6.x**), started 2026-12-05. **0.1.0 alpha public on both stores
+(2026-12-05)**, built from 4.6.1; 0.1.1 for 4.6.2 waits on branch `open-beta` (`PUBLISHING.md`). In game (4.6.2 beta,
 2026-12-05, run A): psionic → cybernetic works end to end, and the Shroudwalker and Mindwardens gates hold (checks
 A–H, `docs/test-runs.md`). Every
 empire may hold **psionic ascension plus one other path**, in either order. Empires forced into
@@ -165,9 +166,15 @@ out) or a first-match chain (only one path counted). None needs a patch:
 After an update: `../stellaris-upstream/keydiff.py`, then `tools/build.py --game-dir <new>`. A
 patch that stops on "expected 1x, found 0x" names the block to re-read; fix the patch, never
 loosen the matching. Then diff each generated file against the new vanilla file: only our hunks
-may differ (`docs/test-runs.md` has the command). The files are built from the installed 4.6.2
-beta for testing; a release is built from the public game (`snapshot.py export`), so no beta
-content ships.
+may differ (`docs/test-runs.md` has the command). A release is built from the public game
+(`snapshot.py export`), so no beta content ships. While a beta is open there are two builds:
+`main` holds the released one (public game), the `open-beta` worktree
+(`../worktrees/stellaris-mod-PsionicDualAscension@open-beta`) the one built from the installed
+beta, with its own version. Test in the worktree's copy (`slink` it), and change patches and
+hand-written files on `main`, then merge them in and rebuild there. Before a release built from
+an older game, diff the overridden vanilla files between the two versions: a whole-file override
+freezes them, and 4.6.1's `00_scripted_effects.txt` lacks an effect 4.6.2's events call
+(`PUBLISHING.md`).
 
 ## Static check
 
