@@ -133,4 +133,11 @@ How it is staged (read in the 4.6.2 files):
 
 ## Results
 
-None yet.
+**Run A, setup (2026-12-05, 4.6.2 beta, screenshots `2026_12_05_1`–`6`).**
+- `sempire apply pda-run-a`: the three designs load. Walker and Warden are forced to spawn, and
+  the designer shows them valid.
+- The mod is active. Walker's origin shows our replaced warning ("Psionic Ascension must be the
+  first Ascension Path. Once its tree is finished, …"), which comes from the generated
+  `pda_replace_l_english.yml`. Warden keeps the vanilla "Blocks access to Psionic Ascension", as
+  intended.
+- Walker's species gets Latent Psionic from the origin by itself.
