@@ -1,0 +1,103 @@
+# Psionic Dual Ascension
+
+Stellaris mod (game **4.6.x**), started 2026-12-05, not yet tested in game, not published. Every
+empire may hold **psionic ascension plus one other path**, in either order. Empires forced into
+psionics (Shroudwalker Apprentice, Endbringers, the Chosen civics, the Entropy Drinkers civics,
+liberated Shroud-Forged) get one fitting second path. Psionics then co-exists with the other path:
+no trait, leader trait, tree, agenda or job of one is blocked or stripped by the other. Inspired by
+the Workshop mod "Psionics for All" (3264477407, 3.14), nothing copied. Workspace context:
+`../AGENTS.md`.
+
+Conventions, as in the sibling mods:
+- Only `psionic_dual_ascension/` ships; the top level is dev material. Register it with
+  `scripts/link-mod.sh stellaris-mod-PsionicDualAscension/psionic_dual_ascension` from the
+  workspace root, launcher closed.
+- Prefix every own key, trigger and loc key with `pda_`.
+- `tools/check.sh` runs the unit tests and `build.py --check`; run it after any change to `tools/`.
+
+## The rules (the user's decisions, 2026-12-05)
+
+- **Psionic + exactly one other path.** Two non-psionic paths stay exclusive, as in vanilla.
+- **Either order.**
+- **The second path** needs the first path's tradition tree finished (any `tr_*_finish` of an
+  ascension tree), no ascension situation running, and one perk more than vanilla asks for the first
+  path: `num_ascension_perks > 2`, or `> 3` for a synthetic empire going psionic (vanilla `> 2`).
+  The tree slot check stays vanilla's.
+- **All empire types:** hive (genetic or organo-machine + psionic), machine (Synthetic Age +
+  Interdimensional Processing), assimilator.
+- **Forced-psionic empires** get whatever their empire type allows, **except Synthetic Evolution**:
+  turning the whole species into robots breaks their bond with the Shroud (the lore cut). For them
+  psionic is necessarily the first path: `pda_psionic_first` counts Entropy Drinkers too, whom
+  vanilla's `has_psionic_ascension` misses.
+- **Forced-other-path empires** (Cybernetic Creed, Augmentation Bazaars, Synthetic Fertility,
+  Wilderness, Evolutionary Predators, cyberized Unplugged) get psionic as their second path.
+  **Mindwardens, Natural Design and Ratlings stay as in vanilla.**
+- **Synthetic + psionic needs Shroud DLC**: psionic pops that become synths keep it as
+  `trait_robot_(latent_)psionic`, which only Shroud has for robots.
+
+## Why whole files
+
+The workspace rule (`../AGENTS.md`, Mods): never redefine a vanilla object under another file name;
+for buildings that left freed memory behind and crashed 4.6.0. Whether traits, perks, effects or
+events share the problem is unmeasured, so every changed vanilla file is overridden **whole, under
+its vanilla path**, never by key. The cost: any other mod overriding one of these files conflicts
+(All Ascension Paths, Psionics for All, most "Traditions" mods).
+
+The overrides are **generated**, never edited by hand: `tools/build.py --game-dir <install or
+snapshot export>` copies each file and applies `tools/patches.py`. Each patch names its block (a
+top-level key, or `id:<event>`), the old text (whitespace-insensitive, whole words) and the reason.
+It must match exactly as often as declared (once by default), or the build stops. The loc
+replacements (`localisation/english/replace/pda_replace_l_english.yml`) are generated the same way
+from the vanilla strings. Hand-written: `common/scripted_triggers/pda_scripted_triggers.txt`,
+`localisation/english/pda_l_english.yml`, `descriptor.mod`.
+
+## What is patched, and why
+
+`tools/patches.py` is the full list with a reason per patch. In short:
+
+- **Gates:** the seven path perks (`00_ascension_paths.txt`): `has_psionic_ascension = no` becomes
+  `pda_second_path_after_psionic`; Mind over Matter's "no other path" checks become
+  `pda_psionic_as_second_path`. The forced-locks come off (Synthetic Evolution keeps them), and so
+  do the non-Shroud cyborg exclusion and, with Shroud, the `trait_mechanical` one. Also the
+  ascension tradition categories, the ascension council agendas, `can_harvest_dna`/`_parts`, and
+  the weights of the psionic destiny traits (`truth_seeker`, `shroud_preacher`).
+- **Trait opposites:** `trait_cybernetic` ↔ `trait_(latent_)psionic`, `trait_robot_digital_1/2` ↔
+  `trait_robot_(latent_)psionic`. Leader psionic, all Chosen traits and `governor_psionic_communion`
+  against cyborg, limited cyborg, ritualistic implants and synthetic. Cyborg ↔ synthetic and
+  erudite ↔ cyborg/synthetic stay (two non-psionic paths).
+- **Effects that stripped the other path:** the three cyber species effects and both
+  `cyberize_leaders_*` keep psionic. `set_synth_origin_traits_effect` adds the robot psionic trait
+  (Shroud). `update_leader_after_modification` gives the psionic leader trait outside its
+  one-match `switch`, so it adds to erudite / cyborg / virtual / synthetic.
+- **Assimilation:** cyborg assimilation (200/210) keeps psionic traits, psionic assimilation
+  (300/310) keeps cybernetic ones; with both traditions, two passes give both. The two "will be
+  removed" living-standard tooltips say so. Hive ego assimilation still removes psionics (vanilla
+  lore, not a path conflict).
+- **Follow-ons:** `utopia.2509` gives erudite to a psionic species; the psionic army accepts
+  `trait_robot_psionic` pops. Telepath jobs need no patch: they test the species trait, which now
+  stays.
+
+Not patched, deliberately: leader spawn order (`on_leader_spawned` runs cyborg/synthetic before
+psionic; with the opposites gone both apply), `utopia.2551`/`synth.3` (they add the synthetic
+leader trait without removing psionic), psionic tech weights (weight only).
+
+## Game updates
+
+After an update: `../stellaris-upstream/keydiff.py`, then `tools/build.py --game-dir <new>`. A
+patch that stops on "expected 1x, found 0x" names the block to re-read; fix the patch, never
+loosen the matching. Then diff each generated file against the new vanilla file: only our hunks
+may differ (`docs/test-runs.md` has the command). The files are built from the installed 4.6.2
+beta for testing; a release is built from the public game (`snapshot.py export`), so no beta
+content ships.
+
+## Static check
+
+`scripts/cwtools_check.py stellaris-mod-PsionicDualAscension/psionic_dual_ascension --game-dir …
+--rules …` (2026-12-05, game 4.6.2 beta): 528 findings, of which 519 are vanilla's own in the
+copied files (the same check on unpatched copies gives 519) and 9 are the pre-4.6 rules not knowing
+the loc concept links `['concept_…']` that vanilla itself uses. Compare against such a baseline,
+not against zero.
+
+## Test runs
+
+Checklist and results: `docs/test-runs.md`. Nothing has run in game yet.

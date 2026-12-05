@@ -1,0 +1,97 @@
+# Psionic Dual Ascension: when an empire may take its second ascension path.
+# Psionic plus exactly one other path; two non-psionic paths stay exclusive (vanilla).
+
+# country: psionic is (or must be) its first path. Entropy Drinkers are not in vanilla's
+# has_psionic_ascension, but every other path is barred to them until psionics.
+pda_psionic_first = {
+	OR = {
+		has_psionic_ascension = yes
+		is_entropy_drinkers_empire = yes
+	}
+}
+
+# country: holds a non-psionic path, by perk or by origin/civic.
+pda_has_non_psionic_path = {
+	OR = {
+		has_cybernetic_ascension = yes
+		has_genetic_ascension = yes
+		has_synthetic_ascension = yes
+		has_purity_ascension = yes
+		has_mutation_ascension = yes
+		AND = {
+			has_origin = origin_unplugged
+			has_country_flag = is_cyberized
+		}
+	}
+}
+
+# country: has finished the tradition tree of its first ascension path.
+pda_first_path_tree_finished = {
+	OR = {
+		has_tradition = tr_genetics_finish
+		has_tradition = tr_cloning_finish
+		has_tradition = tr_mutation_finish
+		has_tradition = tr_purity_finish
+		has_tradition = tr_cybernetics_finish
+		has_tradition = tr_cybernetics_assimilator_finish
+		has_tradition = tr_synthetics_finish
+		has_tradition = tr_modularity_finish
+		has_tradition = tr_nanotech_finish
+		has_tradition = tr_virtuality_finish
+		has_tradition = tr_psionics_finish
+		has_tradition = tr_psionics_shroud_finish
+	}
+}
+
+# country: the conditions every second path shares. One perk more than vanilla's first
+# path (> 1); a slot for the tree is checked by each perk itself.
+pda_second_path_ready = {
+	custom_tooltip = {
+		fail_text = "pda_requires_first_tree_finished"
+		pda_first_path_tree_finished = yes
+	}
+	custom_tooltip = {
+		fail_text = "pda_requires_no_ascension_situation"
+		has_ascension_situation_ongoing = no
+	}
+	custom_tooltip = {
+		fail_text = "requires_ascension_perks_3"
+		num_ascension_perks > 2
+	}
+}
+
+# country: in a non-psionic path's `possible`, replacing vanilla's has_psionic_ascension = no.
+pda_second_path_after_psionic = {
+	if = {
+		limit = { pda_psionic_first = yes }
+		pda_second_path_ready = yes
+	}
+}
+
+# country: Synthetic Evolution after psionics needs Shroud DLC, which alone has robot
+# psionic traits for the synths to keep.
+pda_synthetic_after_psionic = {
+	if = {
+		limit = { pda_psionic_first = yes }
+		custom_tooltip = {
+			fail_text = "pda_requires_shroud_for_psionic_synths"
+			has_shroud_dlc = yes
+		}
+	}
+}
+
+# country: in Mind over Matter's `possible`, replacing vanilla's "no other path" checks.
+# A synthetic empire needs one perk more, as vanilla asks of it for psionics (> 2).
+pda_psionic_as_second_path = {
+	if = {
+		limit = { pda_has_non_psionic_path = yes }
+		pda_second_path_ready = yes
+		if = {
+			limit = { is_synthetic_empire = yes }
+			custom_tooltip = {
+				fail_text = "pda_requires_ascension_perks_4"
+				num_ascension_perks > 3
+			}
+		}
+	}
+}

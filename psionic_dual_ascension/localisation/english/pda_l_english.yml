@@ -1,0 +1,6 @@
+﻿l_english:
+ pda_requires_first_tree_finished:0 "$TRIGGER_FAIL$Requires the tradition tree of the first Ascension Path to be finished."
+ pda_requires_no_ascension_situation:0 "$TRIGGER_FAIL$Requires the ongoing ascension to be completed first."
+ pda_requires_ascension_perks_4:0 "$TRIGGER_FAIL$Requires four other Ascension Perks to be selected first."
+ pda_requires_shroud_for_psionic_synths:0 "$TRIGGER_FAIL$Psionic synths require the §YShadows of the Shroud§! DLC."
+ pda_requires_unplugged_choice:0 "$TRIGGER_FAIL$Must have chosen between cyberization and de-cyberization first."
