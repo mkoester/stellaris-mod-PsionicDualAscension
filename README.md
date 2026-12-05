@@ -29,5 +29,7 @@ such as All Ascension Paths. Inspired by "Psionics for All".
   are current.
 - `AGENTS.md`: the rules and why; `docs/test-runs.md`: the in-game checklist.
 
+Bugs and feedback: the [psionic-dual-ascension forum on Discord](https://discord.gg/J2pkDkYnmq).
+
 Unofficial fan project, not affiliated with Paradox Interactive. Stellaris and its game data are
 Paradox's.

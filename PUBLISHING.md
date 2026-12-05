@@ -24,8 +24,9 @@ hands 4.6.1 players beta balance. Every patch applies to both versions.
 - [x] Store text with the alpha sections, short text (2026-12-05).
 - [x] Thumbnail redrawn (user's idea, 2026-12-05): three species going psychic, a genetic
       super-soldier, a cyborg and a synth, their third eyes beaming into the Shroud.
-- [ ] Discord: forum `psionic-dual-ascension` under MODS; invite into `../docs/discord.md`'s
-      table, `README.md` and the store text (`INVITE`); About post (`../docs/discord-posts.md`).
+- [x] Discord: forum `psionic-dual-ascension` under MODS, invite `J2pkDkYnmq` (2026-12-05), in
+      `../docs/discord.md`'s table, `README.md` and the store text; About post pinned, in
+      `#start-here`. After the upload: the Workshop link into the About post (`WORKSHOP-ID`).
 - [ ] 4.6.2 public: `../stellaris-upstream/snapshot.py game` (tag `game-v4.6.2`), then
       `snapshot.py export game-v4.6.2 <dir>`, `tools/build.py --game-dir <dir>/steamapps/common/Stellaris`,
       `tools/check.sh` the same, the vanilla diff (`docs/test-runs.md`), a load in game
