@@ -52,7 +52,10 @@ pda_second_path_ready = {
 	}
 	custom_tooltip = {
 		fail_text = "pda_requires_no_ascension_situation"
-		has_ascension_situation_ongoing = no
+		# a situation-scope trigger: vanilla wraps it the same way (game_rules, 00_rules.txt)
+		NOT = {
+			any_situation = { has_ascension_situation_ongoing = yes }
+		}
 	}
 	custom_tooltip = {
 		fail_text = "requires_ascension_perks_3"
