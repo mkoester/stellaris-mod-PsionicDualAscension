@@ -83,8 +83,9 @@ How it is staged (read in the 4.6.2 files):
    with "Requires the tradition tree of the first Ascension Path to be finished". Hover one and
    take a screenshot.
 4. `event devtools.6` as often as needed, then adopt the **Psionics** tree in the UI. Expect
-   `shroud.2750`, latent psionic on the species, and Breach the Shroud starting. Buy the
-   remaining traditions until the tree is finished.
+   `shroud.2750`, latent psionic on the species, and Breach the Shroud starting (in game:
+   "Psionic Ascension"). Great Awakening needs the situation at stage II (seen 2026-12-05), so
+   steps 4 and 5 interleave: push the situation, buy, push again.
 5. Advance the situation until the species is **Psionic** (F6), repeating as needed:
    ```
    effect add_situation_progress = 500
@@ -93,8 +94,16 @@ How it is staged (read in the 4.6.2 files):
    empire holds 3 perks, `> 2`.
 6. Pick **Flesh is Weak**. **Check D (item 10):** Engineered Evolution and Synthetic Evolution
    are now gone.
-7. Adopt the **Cybernetics** tree in the UI. Cyberization starts; advance it with the same
-   `add_situation_progress` line and take its options. **Check E (item 2):**
+7. Adopt the **Cybernetics** tree in the UI. Cyberization starts. Do **not** push it to the end
+   at once: its pops convert only through `cyber.3`, which runs only while an Augmentation Center
+   is active (`../../docs/vanilla-behaviour.md`). Order:
+   - Unpause until stage II's event (`cyber.200`) unlocks the Augmentation Center and pauses the
+     situation. `add_situation_progress` may push to stage II.
+   - `instant_build`, then build an Augmentation Center on the capital.
+   - Push the rest with `add_situation_progress`, then unpause about a month so the conversion
+     events run.
+
+   **Check E (item 2):**
    - the main species shows **Cybernetic and Psionic** (F6);
    - leaders show **cyborg and psionic** (F5);
    - a leader recruited afterwards gets both.
@@ -141,3 +150,22 @@ How it is staged (read in the 4.6.2 files):
   `pda_replace_l_english.yml`. Warden keeps the vanilla "Blocks access to Psionic Ascension", as
   intended.
 - Walker's species gets Latent Psionic from the origin by itself.
+
+**Run A, steps 2–3 (2026-12-05, screenshots `screenshot_2026-12-05_15-13-55`, `15-16-15`, `15-17-03`).**
+- Check A passes. With two filler perks, all four paths can be picked. The four
+  console-finished trees opened four perk slots. They show as 0/5 and hold 4 of the 7 tree slots
+  (enough for psionics and cybernetics; adopt no other tree during the run).
+- Check B passes. After Mind over Matter, the other three paths are listed but greyed out (only
+  with "Show Unavailable"; vanilla hides them). Biomorphosis's tooltip shows one failing line,
+  ours: "Requires the tradition tree of the first Ascension Path to be finished."
+
+**Run A, steps 4–5 (2026-12-05, screenshots `15-18-26` to `15-28-36`).**
+- Adopting Psionics fired the "Psionic Ascension" event and started the situation of the same
+  name. Great Awakening waited for stage II; `effect add_situation_progress = 500` moved it on.
+- Psionics reached 5/5 (finishing it added a perk slot), and the species showed **Psionic** on
+  hover (3 variants).
+- Check C passes. Biomorphosis, Synthetic Evolution and The Flesh is Weak can be picked again.
+  The Flesh is Weak's tooltip shows no failing condition.
+- Check D passes (`15-29-26`). After The Flesh is Weak, the Ascensions section disappears even
+  with "Show Unavailable": Biomorphosis and Synthetic Evolution are hidden (two non-psionic paths
+  stay exclusive), and Mind over Matter is already held.
