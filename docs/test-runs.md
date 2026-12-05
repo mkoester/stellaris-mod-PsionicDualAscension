@@ -169,3 +169,22 @@ How it is staged (read in the 4.6.2 files):
 - Check D passes (`15-29-26`). After The Flesh is Weak, the Ascensions section disappears even
   with "Show Unavailable": Biomorphosis and Synthetic Evolution are hidden (two non-psionic paths
   stay exclusive), and Mind over Matter is already held.
+- Step 7, first try: progress was pushed to the end while paused and before any Augmentation
+  Center existed. The situation completed, and its one final `cyber.3` found no center and
+  converted nobody (save of 2200.04.01: `situation_cyberization_complete` set, no cyber species).
+  Vanilla, not the mod (`../../docs/vanilla-behaviour.md`, "Ascension situations"). Replayed from
+  `autosave_2200.02.01` in the corrected order.
+- **Check E passes** (replay, `15-44-19`, `15-46-57`, the user's hovers):
+  - the cyber variant "Psi Mutatis" is **Cybernetic and Psionic**;
+  - the three council leaders are **Cyborg and Psionic**, and the recruitable leader shows both;
+  - vanilla would have stripped psionics in both places (`create_cyber_species_effect`,
+    `cyberize_leaders_effect`, the leader trait opposites).
+  - Confirmed in the manual save `2200.08.01.sav` (taken after `cyber.21`, the final event; the
+    `pda-a-dual` of the plan): species 45 holds `trait_psionic` and `trait_cybernetic`, and leader
+    134217733 holds `leader_trait_cyborg` and `leader_trait_psionic`. The ruler (117440513) is
+    `ethic_spiritualist`, still on species 44, and Psionic only. Every spiritualist leader stayed
+    and every egalitarian one converted: vanilla's objector limit in `cyberize_leaders_effect`.
+- `error.log` for the session: nothing from our files after the trigger fix.
+
+**Open in run A:** steps 8–10 (Shroudwalker checks F and G, Mindwardens check H). Continue from
+`2200.08.01.sav`. Relaunch the game first, so the fixed `pda_scripted_triggers.txt` is loaded.
