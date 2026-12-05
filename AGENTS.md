@@ -51,8 +51,8 @@ snapshot export>` copies each file and applies `tools/patches.py`. Each patch na
 top-level key, or `id:<event>`), the old text (whitespace-insensitive, whole words) and the reason.
 It must match exactly as often as declared (once by default), or the build stops. The loc
 replacements (`localisation/english/replace/pda_replace_l_english.yml`) are generated the same way
-from the vanilla strings, and so are the four government files (`tools/authorities.py`).
-Hand-written: `common/scripted_triggers/pda_scripted_triggers.txt`, `events/pda_events.txt`,
+from the vanilla strings. Hand-written: `common/scripted_triggers/pda_scripted_triggers.txt`,
+`common/scripted_effects/pda_scripted_effects.txt`, `events/pda_events.txt`,
 `common/on_actions/pda_on_actions.txt`, `localisation/english/pda_l_english.yml`, `descriptor.mod`.
 
 ## What is patched, and why
@@ -89,34 +89,39 @@ leader trait without removing psionic), psionic tech weights (weight only).
 
 Each path's advanced government is a country flag (`transcendent_government`/`corporeal_government`
 for psionics; `cyber_*`, `synth_*`, `bio_*` for the others), and nothing clears the other path's.
-With two flags the engine picks among the matching `advanced_authority_swap`s by `weight`, which
-vanilla never sets. Found through All Ascension Paths, which offers an edict to switch.
+With two flags, both layers that read them (the authority swaps in `00_authorities.txt`, the
+government types in `0[456]_*_governments.txt`) take the first match in file order, which puts
+every other path before the Shroud. Seen in game: with both flags, "Democratic Concurrency".
+Found through All Ascension Paths, which offers an edict to switch.
 
+- **A real choice: the chosen government only.** The losing government's flags are removed
+  (`pda_remove_*_government`, `common/scripted_effects/pda_scripted_effects.txt`). Every effect
+  of the trees stays; the losing government's bonuses go. Everything these flags gate is
+  advertised by the government itself (the offer events' tooltips and the authorities'
+  descriptions, 4.6.2): the cyber edicts, Interlink, Cyberdome; backup clones and clone-vat
+  bonuses (Cloning), adapted habitability and the terraform links (Mutation), the Genetic Purist
+  leaders (Purity), the advanced robot traits (synthetic physical: "Unlocks Advanced Traits for
+  Species Modification"); the telepath bonuses, Psionic Choir and Psionic Offices (Shroud).
+  Where a government upgrades a tradition (the biogenesis tradition swaps), the tradition falls
+  back to its plain version. One-time effects of the government's own event stay (a relic,
+  clones already made, an enabled Interlink faction left empty).
 - **Decided once, only on a real conflict, final** (no edict: vanilla never lets you choose
   again). If the first path's government was declined, there is one flag and nothing to decide.
   If the second government came with a "keep our government" option (psionic `shroud.7120/7121`,
   synthetic `synth.1505`) and was accepted, that was the choice: it wins without asking. Only a
-  forced second government (cybernetic, genetic) asks (`pda.1`). `pda.2` runs monthly until
-  decided, notes which government came first, and resolves (`events/pda_events.txt`).
-- **How the choice wins:** two layers read the flags, and both take the first match in file
-  order, which puts every other path before the Shroud: the authority swaps
-  (`authorities/00_authorities.txt`: name and modifiers) and the government types
-  (`04_machine_age_`, `05_biogenesis_`, `06_shroud_governments.txt`: type, ruler title).
-  `tools/authorities.py` overrides those four files whole: every psionic entry's condition gets
-  `NOT = { has_country_flag = pda_government_other }`, every other path's the reverse. Without
-  a choice nothing changes. No flag is removed, so whatever a path's flag gates beyond the
-  government stays (`synth_physical`'s advanced robo-modding, the Shroud governments' telepath
-  bonuses). The cost: these files conflict with government mods.
-- **Tried first, failed in game** (2026-12-05): weighted copies of the path swaps
-  (`weight = { factor = 10 }`) in an authority extension. After choosing the Shroud, vanilla's
-  cybernetic swap still won ("Democratic Concurrency"). With both flags set and no choice,
-  vanilla shows the cybernetic government, as file order predicts.
+  forced second government (cybernetic, genetic) asks (`pda.1`). `pda.2` runs monthly: notes
+  which government came first, resolves, and after the choice removes the losing side's flags
+  if they come back (vanilla copies an overlord's onto its subjects, `action.231`). The Shroud
+  songs that lead to its government run once per game (`shroud_songs_started`).
+- **No override.** Rejected (2026-12-05): keeping both flags and making the chosen government
+  win, first by weighted swap copies in an authority extension (failed in game: the vanilla
+  cybernetic swap still won), then by trigger exclusions in the four government files (worked in
+  principle, but four more overrides, and both governments' bonuses kept: not a real choice).
 - AAP's other repairs (edicts restoring lost traits) we do not need: we keep the traits at the
   source. AAP also lets the Beholder's psi inoculation (`decision_psi_inoculate_pops`) take
   cyborgs, but only in the decision, not in `paragon.50`: left as vanilla.
-- CWTools: 593 findings in all: 528 before, +61 in the four government copies (vanilla's own
-  text and the bio flags the rules do not know), +4 for `pda_events.txt`'s Shroud sound and the
-  trigger's bio flags.
+- CWTools: 535 findings (528 before, +7: the three `bio_*` flags in the trigger and the
+  effect, which the rules do not know, and `pda_events.txt`'s Shroud sound, newer than them).
 
 ## Interactions left as vanilla (the user's decisions, 2026-12-05)
 

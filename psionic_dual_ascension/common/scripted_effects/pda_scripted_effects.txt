@@ -1,0 +1,28 @@
+# Psionic Dual Ascension: the advanced government an empire did not choose (events/pda_events.txt).
+# Each government is a country flag; removing it switches off everything the flag gates, which
+# vanilla advertises as that government's own (backup clones, adapted habitability, the cyber
+# edicts, the advanced robot traits, the telepath bonuses). The trees' effects do not read these
+# flags and stay. One-time effects of the government's event (a relic, clones already made) stay.
+
+# country
+pda_remove_psionic_government = {
+	remove_country_flag = transcendent_government
+	remove_country_flag = corporeal_government
+	advanced_authority_refresh = yes
+}
+
+# country. The same flags as pda_has_other_government (pda_scripted_triggers.txt); a test
+# (tools/test_mod_files.py) keeps the two lists equal.
+pda_remove_other_government = {
+	remove_country_flag = cyber_creed_advanced_government
+	remove_country_flag = cyber_individualist
+	remove_country_flag = cyber_collectivist
+	remove_country_flag = cyber_hive_integrated
+	remove_country_flag = cyber_hive_volitional
+	remove_country_flag = synth_physical
+	remove_country_flag = synth_virtual
+	remove_country_flag = bio_purity
+	remove_country_flag = bio_cloning
+	remove_country_flag = bio_mutation
+	advanced_authority_refresh = yes
+}

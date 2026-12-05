@@ -115,7 +115,8 @@ pda_has_psionic_government = {
 	}
 }
 
-# country: holds another path's advanced government flag. The same list as tools/authorities.py.
+# country: holds another path's advanced government flag. The same list as
+# pda_remove_other_government (pda_scripted_effects.txt; tools/test_mod_files.py).
 pda_has_other_government = {
 	OR = {
 		has_country_flag = cyber_creed_advanced_government

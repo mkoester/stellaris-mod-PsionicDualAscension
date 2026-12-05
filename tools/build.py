@@ -6,7 +6,6 @@
 
 Each overridden vanilla file is copied whole, under its vanilla path, and patched
 (tools/patches.py). Whole files, not single keys: see AGENTS.md "Why whole files".
-The advanced-government files come from tools/authorities.py.
 """
 
 import argparse
@@ -16,7 +15,6 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-import authorities
 from patch_engine import PatchError, apply_patches
 from patches import ALL, LOC
 
@@ -75,8 +73,6 @@ def outputs(game_dir: Path) -> dict[str, str]:
     version = game_version(game_dir)
     files = {rel: render(game_dir, rel, patches, version) for rel, patches in by_file.items()}
     files[LOC_OUT] = render_loc(game_dir, version)
-    vanilla = {rel: (game_dir / rel).read_text(encoding="utf-8") for rel in authorities.FILES}
-    files.update(authorities.render(vanilla, header(version)))
     return files
 
 
