@@ -13,9 +13,11 @@ jobs are locked by the other.
   Evolution. Empires bound to another path (Cybernetic Creed, Synthetic Fertility, Wilderness, …)
   may add psionics second. Mindwardens and Natural Design stay as they are.
 - Psionic synths need Shadows of the Shroud.
+- With two advanced governments earned, the empire chooses once which one rules, unless the
+  second came with the choice to refuse it.
 
 Overrides whole vanilla files (ascension perks, ascension tradition categories, council agendas,
-traits, conversion effects, assimilation events): incompatible with other mods that change them,
+traits, conversion effects, assimilation events, advanced governments): incompatible with other mods that change them,
 such as All Ascension Paths. Inspired by "Psionics for All".
 
 ## Layout

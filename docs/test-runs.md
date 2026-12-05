@@ -36,7 +36,8 @@ Load: `error.log` has no `already exists` line for any of our files and no new p
     fleet's combat stats show "Damage to Psionic Empires" against it (`AGENTS.md`, Interactions).
 12. Governments (`AGENTS.md`, Advanced governments): the first government declined → no
     question; a refusable second accepted → it wins unasked; a forced second → `pda.1` asks
-    once, and the answer sticks. `error.log`: nothing from `pda_authorities.txt`.
+    once, and the answer sticks (government name and type). `error.log`: nothing from the
+    four government files.
 
 ## Run A (planned 2026-12-05): psionic → cybernetic, Shroudwalker, Mindwardens
 
@@ -222,3 +223,15 @@ complete:** checks A–H pass, after the psionic-situation fix to `pda_second_pa
 
 **Next runs:** genetic → psionic (3), synthetic (4, 5), hive/machine (6), assimilator (7),
 Machine Chosen (8).
+
+**Governments, test A (2026-12-05, PDA Psi from `2200.10.01`, screenshots `19-03-46` to
+`19-05-34`; checklist item 12).** Flags set by console: `transcendent_government`, a month,
+`cyber_individualist`.
+- `pda.2` recorded `pda_first_government_psionic`. With both flags and no choice the empire
+  showed "Democratic Concurrency" (`auth_cyber_democratic_individualist`,
+  `gov_cyber_democracy_individualist`): vanilla's file order, the Shroud government lost.
+- A month later `pda.1` asked ("Two Ascensions, One State"). After "Let the Shroud shape our
+  rule." (`pda_government_psionic` set) the government stayed cybernetic: the weighted copies
+  in an authority extension did not win. Replaced by trigger exclusions in the four overridden
+  government files (`AGENTS.md`, Advanced governments); test A again from `pda-gov`.
+

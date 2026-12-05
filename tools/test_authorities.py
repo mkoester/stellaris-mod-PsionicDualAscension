@@ -2,10 +2,10 @@ import re
 import unittest
 from pathlib import Path
 
-from authorities import OTHER, OTHER_FLAGS, PSIONIC, WEIGHT, classify, extensions, render
+from authorities import FILES, OTHER, OTHER_FLAGS, PSIONIC, classify, render, rewrite
 from patch_engine import PatchError
 
-SAMPLE = """# comment
+AUTHORITIES = """# comment
 auth_democratic = {
 \telection_term_years = 10
 \tadvanced_authority_swap\t= {
@@ -18,10 +18,7 @@ auth_democratic = {
 \t}
 \tadvanced_authority_swap = {
 \t\tname = "auth_shroud_democratic_transcendent"
-\t\ttrigger = {
-\t\t\tis_transcendent_authority = yes
-\t\t}
-\t\tmodifier = { leader_lifespan_add = 20 }
+\t\ttrigger = { is_transcendent_authority = yes }
 \t}
 }
 auth_machine_intelligence = {
@@ -32,43 +29,67 @@ auth_machine_intelligence = {
 }
 """
 
+TYPES = """@w = 10000
+gov_bio_democratic_phenotypical_autonomy = {
+\tpossible = {
+\t\tis_democratic_authority = yes
+\t\tis_purity_authority = yes
+\t}
+\tweight = { base = @w }
+}
+gov_storm = {
+\tpossible = { has_origin = origin_storm_chasers }
+}
+"""
+
 
 class Classify(unittest.TestCase):
     def test_kinds(self):
-        swaps = extensions(SAMPLE)["auth_democratic"]
-        self.assertEqual([classify(s) for s in swaps], [OTHER, PSIONIC])
-
-    def test_flag_only_counts_inside_trigger(self):
-        swap = 'advanced_authority_swap = {\n\ttrigger = { always = yes }\n\tmodifier = { x = 1 }\n\t# has_country_flag = synth_virtual\n}'
-        self.assertIsNone(classify(swap))
+        self.assertEqual(classify("is_corporeal_authority = yes"), PSIONIC)
+        self.assertEqual(classify("has_country_flag = synth_virtual"), OTHER)
+        self.assertEqual(classify("is_mutation_authority = yes"), OTHER)
+        self.assertIsNone(classify("has_country_flag = driven_neural_chorus"))
 
     def test_prefix_flag_is_not_a_match(self):
-        swap = "advanced_authority_swap = {\n\ttrigger = { has_country_flag = bio_purity_old }\n}"
-        self.assertIsNone(classify(swap))
+        self.assertIsNone(classify("has_country_flag = bio_purity_old"))
 
 
-class Extensions(unittest.TestCase):
-    def test_non_path_authorities_left_out(self):
-        self.assertEqual(list(extensions(SAMPLE)), ["auth_democratic"])
+class Rewrite(unittest.TestCase):
+    def test_swaps_exclude_the_other_choice(self):
+        out, counts = rewrite(AUTHORITIES, "swaps", "trigger")
+        self.assertEqual(counts, {PSIONIC: 1, OTHER: 1})
+        self.assertIn(
+            "\t\t\thas_country_flag = cyber_individualist\n"
+            f"\t\t\tNOT = {{ has_country_flag = {PSIONIC} }}\n\t\t}}", out)
+        self.assertIn(f"trigger = {{ is_transcendent_authority = yes NOT = {{ has_country_flag = {OTHER} }} }}", out)
 
-    def test_copy_requires_choice_and_outweighs_vanilla(self):
-        cyber, shroud = extensions(SAMPLE)["auth_democratic"]
-        self.assertIn(f"has_country_flag = {OTHER}", cyber)
-        self.assertIn(f"has_country_flag = {PSIONIC}", shroud)
-        for swap in (cyber, shroud):
-            self.assertTrue(swap.rstrip().endswith(f"{WEIGHT}\n\t}}"))
-            self.assertEqual(swap.count("{"), swap.count("}"))
+    def test_everything_else_untouched(self):
+        out, _ = rewrite(AUTHORITIES, "swaps", "trigger")
+        back = re.sub(r"\n\t*NOT = \{ has_country_flag = pda_\w+ \}(?=\n)", "", out)
+        back = re.sub(r" NOT = \{ has_country_flag = pda_\w+ \}", "", back)
+        self.assertEqual(back, AUTHORITIES)
 
-    def test_render_needs_both_kinds(self):
-        only_cyber = SAMPLE.split("\tadvanced_authority_swap = {\n\t\tname = \"auth_shroud")[0] + "}\n"
+    def test_types(self):
+        out, counts = rewrite(TYPES, "types", "possible")
+        self.assertEqual(counts, {PSIONIC: 0, OTHER: 1})
+        self.assertIn(f"is_purity_authority = yes\n\t\tNOT = {{ has_country_flag = {PSIONIC} }}\n\t}}", out)
+        self.assertIn("possible = { has_origin = origin_storm_chasers }", out)
+
+
+class Render(unittest.TestCase):
+    def files(self, authorities=AUTHORITIES):
+        vanilla = {rel: TYPES for rel in FILES}
+        vanilla["common/governments/authorities/00_authorities.txt"] = "﻿" + authorities
+        return vanilla
+
+    def test_header_after_bom(self):
+        out = render(self.files(), "# h\n")
+        self.assertTrue(out["common/governments/authorities/00_authorities.txt"].startswith("﻿# h\n"))
+
+    def test_needs_both_kinds(self):
+        no_shroud = AUTHORITIES.replace("is_transcendent_authority", "is_scope_valid")
         with self.assertRaises(PatchError):
-            render(only_cyber, "# h\n")
-
-    def test_render_wraps_each_authority(self):
-        out = render(SAMPLE, "# h\n")
-        self.assertTrue(out.startswith("# h\n"))
-        self.assertIn("auth_democratic = {\n\tadvanced_authority_swap", out)
-        self.assertNotIn("election_term_years", out)
+            render(self.files(no_shroud), "# h\n")
 
 
 class TriggerMatchesGenerator(unittest.TestCase):
