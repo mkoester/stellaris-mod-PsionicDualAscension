@@ -32,6 +32,8 @@ Load: `error.log` has no `already exists` line for any of our files and no new p
    offered, Synthetic Evolution is not. Machine Chosen: Synthetic Age offered.
 9. Mindwardens: Mind over Matter still absent. Natural Design: nothing.
 10. Two non-psionic paths are still exclusive.
+11. Mindwardens against a second-path psionic empire (e.g. cybernetic → psionic): a Mindwarden
+    fleet's combat stats show "Damage to Psionic Empires" against it (`AGENTS.md`, Interactions).
 
 ## Run A (planned 2026-12-05): psionic → cybernetic, Shroudwalker, Mindwardens
 

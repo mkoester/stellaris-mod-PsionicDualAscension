@@ -84,6 +84,40 @@ Not patched, deliberately: leader spawn order (`on_leader_spawned` runs cyborg/s
 psionic; with the opposites gone both apply), `utopia.2551`/`synth.3` (they add the synthetic
 leader trait without removing psionic), psionic tech weights (weight only).
 
+## Interactions left as vanilla (the user's decisions, 2026-12-05)
+
+- **Mindwardens get nothing extra.** Everything they have is aimed at psionic empires: the
+  origin's `damage_vs_psionic_empires_mult`/`evasion_…` 0.25, `mindwarden_defense_modifier`
+  (damage 0.5), aura immunity, a Shroud building (+0.05). With this mod far more empires are
+  psionic, which is their buff. Open: whether the engine counts a second-path psionic empire as
+  "psionic" for those modifiers (hover a Mindwarden fleet's stats against one in game). A second
+  non-psionic path for them was rejected: it breaks "two non-psionic paths stay exclusive".
+- **Spiritualist faction:** psionics fulfils "Psionic Pursuit", The Flesh is Weak still
+  triggers "Flesh is Strong" (-15, -5 under limited standards;
+  `inline_scripts/pop_faction_types/demands/traditionalist.txt`). The price of the pair, kept.
+
+## What else reads the ascension path (scan of 4.6.2, 2026-12-05)
+
+Every check of a path perk, `has_*_ascension`, `is_cyborg_empire`, `is_synthetic_empire` or
+`has_ascension_path` outside our overrides was read for a negation (a dual-path empire locked
+out) or a first-match chain (only one path counted). None needs a patch:
+
+- **Opinion, federations, subjects:** no path-versus-path opinion exists. Natural Design dislikes
+  any ascended empire, Cybernetic Creed has opinions of cyborgs, Determined Exterminators treat
+  cyborgs as machines: all keyed on the state, not the combination. Federation events only test
+  `is_synthetic_empire`; federation cohesion is ethics. Overlord holdings test
+  `has_ascension_path` (any path); the Shroudwalker spy network runs faster for psionic empires.
+- **Events, anomalies, dig sites, first contact, astral rifts:** synthetic-empire flavour (picture,
+  sound, desc) and psionic bonus options (toxoids.7065.B, the God Ray planet killer). A desc list
+  that picks the first match (`paragon.6000`) shows one path's text: flavour only.
+- **Lost content, accepted:** the Shroudwalker enclave's psionic-theory help (`enclave.405.h`,
+  `overlord_enclaves_events.txt`) is refused to an empire with another path. The tech is still
+  researchable, and overriding that large file would conflict with far more mods.
+- **Clone army** (`clones.23`): a tooltip, not an effect.
+- **Entropy Drinkers added mid-game by civic swap** after a non-psionic path (vanilla allows it
+  with `tech_psionic_theory`): `pda_psionic_first` then treats psionics as the first path while
+  the other is already held. Untested edge case.
+
 ## Game updates
 
 After an update: `../stellaris-upstream/keydiff.py`, then `tools/build.py --game-dir <new>`. A
