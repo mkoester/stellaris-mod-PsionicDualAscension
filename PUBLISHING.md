@@ -34,12 +34,14 @@ where it is played meanwhile) and goes up on 4.6.2's release day, rebuilt from t
       expected lines, the beta's `on_action_events_1.txt` calling the Armageddon effect 4.6.1 lacks.
 - [x] Uploaded to the **Steam Workshop** (`3851338550`) and **Paradox Mods** (`170847`),
       2026-12-05, from the launcher; `remote_file_id` written by it.
-- [ ] Workshop item set Public (API `visibility` 0); Paradox Mods public (its API answered 403
-      right after the upload, as new items do for a few hours).
+- [x] Workshop item Public (API `visibility` 0, the store text in place) and Paradox Mods public
+      (API OK, `modVersion` 1), 2026-12-05.
 - [x] IDs into the table below and `../docs/store-more-from-me.md`.
-- [ ] The releases repo's `mods.txt` (pull first: mkFlur pushes hourly); then
-      `../scripts/store_texts.py --all` and re-upload the other mods' descriptions.
-- [ ] Repo public; workspace `AGENTS.md`: Private → Public.
+- [x] The releases repo's `mods.txt` (2026-12-05, Paradox Mods still `-`: set `170847` now that
+      its API answers). Open: its stats-board panels (`workspace_homelab`).
+- [ ] `../scripts/store_texts.py --all` and re-upload the other mods' descriptions (with the 4.6
+      uploads still owed).
+- [x] Repo public; workspace `AGENTS.md`: Private → Public (2026-12-05).
 - [ ] Announcement: `../docs/announcement.md`, Discord `#announcements`.
 
 ## Update 0.1.1 (game 4.6.2)
@@ -47,7 +49,8 @@ where it is played meanwhile) and goes up on 4.6.2's release day, rebuilt from t
 Upload only once 4.6.2 is public (expected 2026-12-10): on 4.6.1 it would hand players 4.6.2's
 paragon command limits.
 
-- [ ] Branch `open-beta`: `version="0.1.1"`, built from the installed 4.6.2 beta.
+- [x] Branch `open-beta`: `version="0.1.1"`, built from the installed 4.6.2 beta (2026-12-05;
+      differs from 0.1.0 in exactly the 44 known lines). Played meanwhile: `slink` its copy.
 - [ ] 4.6.2 public: `../stellaris-upstream/snapshot.py game` (tag `game-v4.6.2`), `snapshot.py
       export game-v4.6.2 <dir>`, `tools/build.py --game-dir <dir>/steamapps/common/Stellaris`,
       `tools/check.sh` the same; merge `open-beta` into `main`; `slink` the main checkout.
