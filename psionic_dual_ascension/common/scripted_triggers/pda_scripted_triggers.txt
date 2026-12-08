@@ -131,3 +131,31 @@ pda_has_other_government = {
 		has_country_flag = bio_mutation
 	}
 }
+
+# country: can make species psionic by assimilation (the citizenship's psionic branch).
+pda_psionic_assimilator = {
+	OR = {
+		has_tradition = tr_psionics_psionic_assimilation
+		has_tradition = tr_psionics_shroud_great_awakening
+	}
+}
+
+# country: cyborg and psionic assimilation both. Its assimilation gives both traits in one
+# pass (the generated events/assimilation_events.txt, tools/patches.py DUAL_ASSIMILATION).
+pda_dual_assimilator = {
+	pda_psionic_assimilator = yes
+	has_tradition = tr_cybernetics_transubstantiation_synthesis
+}
+
+# pop group: the TYPE triggers of vanilla's assimilation/run inline script
+# (has_$TYPE$_assimilation_living_standard), splitting psionic assimilation by body: organic
+# groups gain both traits in a dual empire, robots only the psionic one.
+has_pda_organic_psionic_assimilation_living_standard = {
+	has_psionic_assimilation_living_standard = { COUNTRY = $COUNTRY$ }
+	is_robotic_species = no
+}
+
+has_pda_robot_psionic_assimilation_living_standard = {
+	has_psionic_assimilation_living_standard = { COUNTRY = $COUNTRY$ }
+	is_robotic_species = yes
+}

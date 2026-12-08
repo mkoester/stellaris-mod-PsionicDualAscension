@@ -56,7 +56,8 @@ paragon command limits.
       `tools/check.sh` the same; merge `open-beta` into `main`; `slink` the main checkout.
 - [ ] Upload to both stores. Change note: "Built for Stellaris 4.6.2: carries 4.6.2's changes
       to the game files this mod replaces (Armageddon bombardment works again, paragon command
-      limits)."
+      limits). An empire with both cybernetic and psionic assimilation can assimilate cyborg
+      species too, and assimilation gives both traits in one pass."
 
 ## Published IDs
 

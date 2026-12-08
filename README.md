@@ -18,7 +18,7 @@ jobs are locked by the other.
   tradition trees keep all their effects.
 
 Overrides whole vanilla files (ascension perks, ascension tradition categories, council agendas,
-traits, conversion effects, assimilation events): incompatible with other mods that change them,
+traits, conversion effects, assimilation events, citizenship types): incompatible with other mods that change them,
 such as All Ascension Paths. Inspired by "Psionics for All".
 
 ## Layout
