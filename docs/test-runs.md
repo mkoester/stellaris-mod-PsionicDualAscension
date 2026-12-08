@@ -253,3 +253,8 @@ has no `pda.1`). The autosave of 2200.12.01 holds `pda_first_government_other`,
 `pda_government_psionic` and `transcendent_government`, no `cyber_individualist`, government
 type `gov_shroud_transcendent_democracy`; the screen shows Transcendent Democracy. **Passes.**
 Not run: a declined first government (one flag, so `pda.2` has nothing to decide).
+
+**Dual assimilation (2026-12-08, 4.6.2 beta, the user's cyborg + psionic campaign; screenshot
+`screenshot_2026-12-08_23-00-27` shows the block before the fix).** Checklist item 7: "it works"
+(the user, after building `open-beta` with the change). Which sub-checks were looked at (the
+robot pass, the rate, `error.log`) was not reported.
