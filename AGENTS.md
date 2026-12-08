@@ -75,9 +75,19 @@ from the vanilla strings. Hand-written: `common/scripted_triggers/pda_scripted_t
   (Shroud). `update_leader_after_modification` gives the psionic leader trait outside its
   one-match `switch`, so it adds to erudite / cyborg / virtual / synthetic.
 - **Assimilation:** cyborg assimilation (200/210) keeps psionic traits, psionic assimilation
-  (300/310) keeps cybernetic ones; with both traditions, two passes give both. The two "will be
-  removed" living-standard tooltips say so. Hive ego assimilation still removes psionics (vanilla
-  lore, not a path conflict).
+  (300/310) keeps cybernetic ones. The two "will be removed" living-standard tooltips say so. Hive
+  ego assimilation still removes psionics (vanilla lore, not a path conflict).
+- **Both assimilation traditions** (`pda_dual_assimilator`, the user's wish 2026-12-08): one pass
+  gives organic species both traits, whichever of the two living standards they are on; robots
+  under psionic assimilation (Shroud) keep vanilla's psionic-only pass (`TYPE = pda_robot_psionic`).
+  Before, the second pass was blocked cyborg-first: the citizenship's `allow` is a first-match
+  chain whose cyborg branch (it refuses cyborg species) comes before the psionic one, so a
+  cyborg species showed Assimilation greyed out, "Only fully organic species" (seen in game). The
+  patch lets a non-psionic cyborg species through that branch when the empire has psionic
+  assimilation (`00_citizenship_types.txt`, a whole-file override for one hunk). The
+  assimilation species is cached per source species and empire (`create_assimilation_species`):
+  pops assimilated before the second tradition went to a one-trait species, and the rest of
+  that source species follows them there. Untested in game.
 - **Follow-ons:** `utopia.2509` gives erudite to a psionic species; the psionic army accepts
   `trait_robot_psionic` pops. Telepath jobs need no patch: they test the species trait, which now
   stays.
@@ -126,6 +136,9 @@ Found through All Ascension Paths, which offers an edict to switch.
   cyborgs, but only in the decision, not in `paragon.50`: left as vanilla.
 - CWTools: 535 findings (528 before, +7: the three `bio_*` flags in the trigger and the
   effect, which the rules do not know, and `pda_events.txt`'s Shroud sound, newer than them).
+- CWTools after dual assimilation (2026-12-08, 4.6.2 beta): 573 (+38): 17 in the copied
+  citizenship file, all vanilla keys newer than the rules; 15 loc concept links; 6 more
+  `inline_script` errors, the same finding CWTools gives every vanilla `assimilation/run` call.
 
 ## Interactions left as vanilla (the user's decisions, 2026-12-05)
 

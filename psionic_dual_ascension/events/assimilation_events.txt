@@ -498,9 +498,28 @@ carrier_event = {
 	}
 
 	immediate = {
-		inline_script = {
-			script = assimilation/run
-			TYPE = cyborg
+		if = {
+			limit = { owner = { pda_dual_assimilator = yes } }
+			inline_script = {
+				script = assimilation/run
+				TYPE = cyborg
+				TARGET_SPECIES = create_assimilation_species
+				TRAITS = "
+					add_trait = trait_cybernetic
+					add_trait = trait_psionic
+					remove_trait = trait_self_modified
+					remove_trait = trait_latent_psionic
+					remove_trait = trait_robot_latent_psionic
+					remove_trait = trait_hive_mind
+				"
+				SPECIES_EFFECT = ""
+				TRANSFER = assimilate_pop_group_effect
+			}
+		}
+		else = {
+			inline_script = {
+				script = assimilation/run
+				TYPE = cyborg
 			TARGET_SPECIES = create_assimilation_species
 			TRAITS = "
 				add_trait = trait_cybernetic
@@ -509,6 +528,7 @@ carrier_event = {
 			"
 			SPECIES_EFFECT = ""
 			TRANSFER = assimilate_pop_group_effect
+			}
 		}
 	}
 }
@@ -528,9 +548,28 @@ carrier_event = {
 	}
 
 	immediate = {
-		inline_script = {
-			script = assimilation/run
-			TYPE = cyborg
+		if = {
+			limit = { owner = { pda_dual_assimilator = yes } }
+			inline_script = {
+				script = assimilation/run
+				TYPE = cyborg
+				TARGET_SPECIES = create_assimilation_species
+				TRAITS = "
+					add_trait = trait_cybernetic
+					add_trait = trait_psionic
+					remove_trait = trait_self_modified
+					remove_trait = trait_latent_psionic
+					remove_trait = trait_robot_latent_psionic
+					add_trait = trait_hive_mind
+				"
+				SPECIES_EFFECT = ""
+				TRANSFER = assimilate_pop_group_effect
+			}
+		}
+		else = {
+			inline_script = {
+				script = assimilation/run
+				TYPE = cyborg
 			TARGET_SPECIES = create_assimilation_species
 			TRAITS = "
 				add_trait = trait_cybernetic
@@ -539,6 +578,7 @@ carrier_event = {
 			"
 			SPECIES_EFFECT = ""
 			TRANSFER = assimilate_pop_group_effect
+			}
 		}
 
 		# grant timed modifiers from cyber hive
@@ -603,9 +643,47 @@ carrier_event = {
 	}
 
 	immediate = {
-		inline_script = {
-			script = assimilation/run
-			TYPE = psionic
+		if = {
+			limit = { owner = { pda_dual_assimilator = yes } }
+			inline_script = {
+				script = assimilation/run
+				TYPE = pda_organic_psionic
+				TARGET_SPECIES = create_assimilation_species
+				TRAITS = "
+					add_trait = trait_cybernetic
+					add_trait = trait_psionic
+					remove_trait = trait_self_modified
+					remove_trait = trait_latent_psionic
+					remove_trait = trait_robot_latent_psionic
+					remove_trait = trait_hive_mind
+				"
+				SPECIES_EFFECT = ""
+				TRANSFER = assimilate_pop_group_effect
+			}
+			inline_script = {
+				script = assimilation/run
+				TYPE = pda_robot_psionic
+				TARGET_SPECIES = create_assimilation_species
+				TRAITS = "
+					add_trait = trait_psionic
+					remove_trait = trait_self_modified
+					remove_trait = trait_latent_psionic
+					remove_trait = trait_robot_latent_psionic
+					remove_trait = trait_hive_mind
+				"
+				SPECIES_EFFECT = "
+					inline_script = {
+						script = traits/replace_cyborg_climate_preference
+						SOURCE = event_target:old_species
+					}
+				"
+				TRANSFER = assimilate_pop_group_effect
+			}
+		}
+		else = {
+			inline_script = {
+				script = assimilation/run
+				TYPE = psionic
 			TARGET_SPECIES = create_assimilation_species
 			TRAITS = "
 				add_trait = trait_psionic
@@ -621,6 +699,7 @@ carrier_event = {
 				}
 			"
 			TRANSFER = assimilate_pop_group_effect
+			}
 		}
 	}
 }
@@ -641,9 +720,47 @@ carrier_event = {
 	}
 
 	immediate = {
-		inline_script = {
-			script = assimilation/run
-			TYPE = psionic
+		if = {
+			limit = { owner = { pda_dual_assimilator = yes } }
+			inline_script = {
+				script = assimilation/run
+				TYPE = pda_organic_psionic
+				TARGET_SPECIES = create_assimilation_species
+				TRAITS = "
+					add_trait = trait_cybernetic
+					add_trait = trait_psionic
+					remove_trait = trait_self_modified
+					remove_trait = trait_latent_psionic
+					remove_trait = trait_robot_latent_psionic
+					add_trait = trait_hive_mind
+				"
+				SPECIES_EFFECT = ""
+				TRANSFER = assimilate_pop_group_effect
+			}
+			inline_script = {
+				script = assimilation/run
+				TYPE = pda_robot_psionic
+				TARGET_SPECIES = create_assimilation_species
+				TRAITS = "
+					add_trait = trait_psionic
+					remove_trait = trait_self_modified
+					remove_trait = trait_latent_psionic
+					remove_trait = trait_robot_latent_psionic
+					add_trait = trait_hive_mind
+				"
+				SPECIES_EFFECT = "
+					inline_script = {
+						script = traits/replace_cyborg_climate_preference
+						SOURCE = event_target:old_species
+					}
+				"
+				TRANSFER = assimilate_pop_group_effect
+			}
+		}
+		else = {
+			inline_script = {
+				script = assimilation/run
+				TYPE = psionic
 			TARGET_SPECIES = create_assimilation_species
 			TRAITS = "
 				add_trait = trait_psionic
@@ -659,6 +776,7 @@ carrier_event = {
 				}
 			"
 			TRANSFER = assimilate_pop_group_effect
+			}
 		}
 	}
 }

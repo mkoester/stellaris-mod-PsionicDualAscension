@@ -27,7 +27,11 @@ Load: `error.log` has no `already exists` line for any of our files and no new p
    are robot-psionic; psionic armies recruitable.
 5. Psionic → Synthetic Evolution: synths keep the robot psionic trait.
 6. Hive: organo-machine + psionic. Machine: Synthetic Age (virtuality) + psionic.
-7. Assimilator with both traditions: assimilated pops keep both traits after two passes.
+7. Assimilator with both traditions (cyborg + psionic assimilation): a cyborg, non-psionic
+   species can be set to Assimilation (was greyed out, "Only fully organic", 2026-12-08); an
+   organic species on either living standard ends with `trait_cybernetic` **and**
+   `trait_psionic` after one pass; pops per month as the tooltip says; a robot species under
+   psionic assimilation (Shroud) gets psionic only; `error.log` clean.
 8. Shroudwalker Apprentice: after the psionic tree, Engineered Evolution and Flesh is Weak are
    offered, Synthetic Evolution is not. Machine Chosen: Synthetic Age offered.
 9. Mindwardens: Mind over Matter still absent. Natural Design: nothing.

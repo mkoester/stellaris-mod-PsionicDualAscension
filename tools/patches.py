@@ -22,6 +22,7 @@ MACHINE_AGE_EFFECTS = "common/scripted_effects/02_machine_age_effects.txt"
 ARMIES = "common/armies/01_assault_armies.txt"
 ASSIMILATION = "events/assimilation_events.txt"
 UTOPIA_EVENTS = "events/utopia_on_action_events.txt"
+CITIZENSHIP = "common/species_rights/citizenship_types/00_citizenship_types.txt"
 
 
 def tradition_category(name: str) -> str:
@@ -436,6 +437,93 @@ OTHER = [
     ],
 ]
 
+# --- assimilation with both traditions ---------------------------------------------------
+# An empire with cyborg and psionic assimilation (pda_dual_assimilator) gives both traits in
+# one pass, whichever of the two living standards a species is on. Robots under psionic
+# assimilation (Shroud) keep vanilla's pass: they must not turn cyborg.
+
+WHY_GATE = ("vanilla's allow chain stops at the cyborg branch: a cyborg empire with psionic "
+            "assimilation may still psi-assimilate a cyborg species")
+WHY_DUAL = "an empire with both assimilation traditions gives both traits in one pass"
+TRANSFER_END = "TRANSFER = assimilate_pop_group_effect }"
+HIVE_TRAIT = {200: "remove_trait", 210: "add_trait", 300: "remove_trait", 310: "add_trait"}
+
+
+def run_assimilation(type_, traits, species_effect=""):
+    return f"""inline_script = {{
+				script = assimilation/run
+				TYPE = {type_}
+				TARGET_SPECIES = create_assimilation_species
+				TRAITS = "
+					{traits}
+				"
+				SPECIES_EFFECT = "{species_effect}"
+				TRANSFER = assimilate_pop_group_effect
+			}}"""
+
+
+def dual_traits(n):
+    return f"""add_trait = trait_cybernetic
+					add_trait = trait_psionic
+					remove_trait = trait_self_modified
+					remove_trait = trait_latent_psionic
+					remove_trait = trait_robot_latent_psionic
+					{HIVE_TRAIT[n]} = trait_hive_mind"""
+
+
+def psionic_robot_pass(n):
+    """Vanilla's psionic pass (300/310), for the robot pop groups only."""
+    return run_assimilation("pda_robot_psionic", f"""add_trait = trait_psionic
+					remove_trait = trait_self_modified
+					remove_trait = trait_latent_psionic
+					remove_trait = trait_robot_latent_psionic
+					{HIVE_TRAIT[n]} = trait_hive_mind""", """
+					inline_script = {
+						script = traits/replace_cyborg_climate_preference
+						SOURCE = event_target:old_species
+					}
+				""")
+
+
+def dual_branch(n):
+    """Wraps the event's vanilla pass in `else`; the `if` gives both traits."""
+    vanilla_type = "cyborg" if n < 300 else "psionic"
+    if n < 300:
+        dual = run_assimilation("cyborg", dual_traits(n))
+    else:
+        dual = run_assimilation("pda_organic_psionic", dual_traits(n)) + "\n\t\t\t" + psionic_robot_pass(n)
+    head = f"inline_script = {{ script = assimilation/run TYPE = {vanilla_type}"
+    return [
+        # the closing brace first: afterwards the new branch holds the same text
+        sub(ASSIMILATION, f"id:assimilation.{n}", TRANSFER_END,
+            "TRANSFER = assimilate_pop_group_effect\n\t\t\t}\n\t\t}", WHY_DUAL),
+        sub(ASSIMILATION, f"id:assimilation.{n}", head, f"""if = {{
+			limit = {{ owner = {{ pda_dual_assimilator = yes }} }}
+			{dual}
+		}}
+		else = {{
+			inline_script = {{
+				script = assimilation/run
+				TYPE = {vanilla_type}""", WHY_DUAL),
+    ]
+
+
+DUAL_ASSIMILATION = [
+    sub(CITIZENSHIP, "citizenship_assimilation",
+        """fail_text = CYBORG_SPECIES_MUST_BE_ORGANIC
+        OR = {""",
+        """fail_text = CYBORG_SPECIES_MUST_BE_ORGANIC
+				OR = {
+					AND = {
+						has_trait = trait_cybernetic
+						is_psionic_species = no
+						is_robotic = no
+						from = { pda_psionic_assimilator = yes }
+					}""",
+        WHY_GATE),
+    *[p for n in (200, 210, 300, 310) for p in dual_branch(n)],
+]
+
 ALL = [
     *ASCENSION_PATHS,
     *TRADITION_CATEGORIES,
@@ -444,6 +532,7 @@ ALL = [
     *TRAITS,
     *EFFECT_PATCHES,
     *OTHER,
+    *DUAL_ASSIMILATION,
 ]
 
 # --- localisation -----------------------------------------------------------------------
@@ -457,6 +546,12 @@ PSI_FIRST = (
     "Ascension Path that fits the empire may follow (not Synthetic Evolution).§!"
 )
 PSI_FIRST_OLD = f"§RWARNING: Blocks all Ascension Paths except for {PSI}.§!"
+
+DUAL_NOTE = (
+    "\\n\\n§GAn empire with ['tradition:tr_cybernetics_transubstantiation_synthesis'] and "
+    "['tradition:tr_psionics_psionic_assimilation'] (or ['tradition:tr_psionics_shroud_great_awakening']) "
+    "gives organic species ['trait:trait_cybernetic'] and ['trait:trait_psionic'] in one pass.§!"
+)
 
 LOC = [
     ("civic_ap_blockade_tt", PSI_FIRST_OLD, PSI_FIRST),
@@ -478,4 +573,10 @@ LOC = [
     ("living_standard_psi_assimilation_cyborg_tooltip",
      "\\n\\n§RTo achieve purity of spirit and body, all Cybernetic traits will be removed.§!",
      "\\n\\n§GCybernetic traits are kept.§!"),
+    # psi_assimilation_cyborg_tooltip includes psi_assimilation_tooltip, so it says it too
+    *[(key, old, old + DUAL_NOTE) for key, old in [
+        ("living_standard_cyborg_assimilation_tooltip", "$living_standard_tech_assimilation_tooltip$"),
+        ("living_standard_cyborg_ego_assimilation_tooltip", "$living_standard_ego_assimilation_tooltip$"),
+        ("living_standard_psi_assimilation_tooltip", "This species is awakening to its psionic potential."),
+    ]],
 ]
