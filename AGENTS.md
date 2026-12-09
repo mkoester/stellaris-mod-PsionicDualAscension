@@ -1,7 +1,7 @@
 # Psionic Dual Ascension
 
 Stellaris mod (game **4.6.x**), started 2026-12-05. **0.1.0 alpha public on both stores
-(2026-12-05)**, built from 4.6.1; 0.1.1 for 4.6.2 waits on branch `open-beta` (`PUBLISHING.md`). In game (4.6.2 beta,
+(2026-12-05)**, built from 4.6.1; 0.1.1, built from 4.6.2, on both stores 2026-12-09 (`PUBLISHING.md`). In game (4.6.2 beta,
 2026-12-05, run A): psionic → cybernetic works end to end, and the Shroudwalker and Mindwardens gates hold (checks
 A–H, `docs/test-runs.md`). Every
 empire may hold **psionic ascension plus one other path**, in either order. Empires forced into

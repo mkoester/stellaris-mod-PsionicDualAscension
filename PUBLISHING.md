@@ -57,7 +57,7 @@ paragon command limits.
       checkout.
 - [x] Dual assimilation in it, seen working in game on the beta build (2026-12-08). The user
       chose to wait for 4.6.2 rather than ship a 4.6.1 build of it now.
-- [ ] Upload to both stores. Change note: "Built for Stellaris 4.6.2: carries 4.6.2's changes
+- [x] Upload to both stores (2026-12-09; APIs: Workshop public, updated 20:39; Paradox Mods `modVersion` 2). Change note: "Built for Stellaris 4.6.2: carries 4.6.2's changes
       to the game files this mod replaces (Armageddon bombardment works again, paragon command
       limits). An empire with both cybernetic and psionic assimilation can assimilate cyborg
       species too, and assimilation gives both traits in one pass."
