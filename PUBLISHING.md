@@ -51,9 +51,10 @@ paragon command limits.
 
 - [x] Branch `open-beta`: `version="0.1.1"`, built from the installed 4.6.2 beta (2026-12-05;
       differs from 0.1.0 in exactly the 44 known lines). Played meanwhile: `slink` its copy.
-- [ ] 4.6.2 public: `../stellaris-upstream/snapshot.py game` (tag `game-v4.6.2`), `snapshot.py
-      export game-v4.6.2 <dir>`, `tools/build.py --game-dir <dir>/steamapps/common/Stellaris`,
-      `tools/check.sh` the same; merge `open-beta` into `main`; `slink` the main checkout.
+- [x] 4.6.2 public (2026-12-09): snapshot `game-v4.6.2` (the beta's files but one localisation
+      line); `tools/build.py` and `tools/check.sh` against the public install: "written: 0",
+      "stale: 0", so the beta build stands. Then merge `open-beta` into `main`; `slink` the main
+      checkout.
 - [x] Dual assimilation in it, seen working in game on the beta build (2026-12-08). The user
       chose to wait for 4.6.2 rather than ship a 4.6.1 build of it now.
 - [ ] Upload to both stores. Change note: "Built for Stellaris 4.6.2: carries 4.6.2's changes
